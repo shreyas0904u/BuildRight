@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BuildRight – Custom PC Consulting (India)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Rounded / circley font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --text: #ffffff;     /* brighter */
+      --muted: #cbd5e1;    /* higher contrast */
+      --border: #1f2937;
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --accent-pink: #ec4899;
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(52, 211, 153, 0.12), transparent 55%),
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 55%),
+        radial-gradient(circle at bottom, rgba(236, 72, 153, 0.2), #020617 60%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(2, 6, 23, 0.94);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background:
+        conic-gradient(
+          from 180deg,
+          #3b82f6,
+          #22c55e,
+          #ec4899,
+          #facc15,
+          #3b82f6
+        );
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.7);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #e5e7eb;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .logo-quote {
+      font-size: 11px;
+      color: #fbbf24;
+      font-weight: 500;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+
+    .nav-links a.active {
+      border-bottom-color: #3b82f6;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 22px;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Main layout */
+    main {
+      padding: 20px 0 32px;
+    }
+
+    .section-block {
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.7);
+    }
+
+    .section-block:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero – orientation (card left, text right) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #3b82f6, #22c55e, #ec4899);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: #e5e7eb; /* brighter than muted */
+      max-width: 580px;
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f9fafb;
+    }
+
+    .badge-1to1 {
+      border-color: rgba(34, 197, 94, 0.9);
+      color: #bbf7d0;
+    }
+
+    .btn-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn span.icon {
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #22c55e);
+      color: white;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 1);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 1);
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Hero RGB card */
+    .hero-card-wrap {
+      border-radius: var(--radius);
+      padding: 1px;
+      background:
+        linear-gradient(120deg, #3b82f6, #22c55e, #ec4899, #facc15, #3b82f6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #020617, #020617 60%);
+      border-radius: inherit;
+      padding: 16px 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .hc-title {
+      font-weight: 600;
+    }
+
+    .hc-pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.8);
+      color: #bfdbfe;
+      background: rgba(15, 23, 42, 0.9);
+      white-space: nowrap;
+    }
+
+    .hc-list {
+      font-size: 12px;
+      color: #e5e7eb; /* brighter */
+      display: grid;
+      gap: 4px;
+    }
+
+    .hc-list span {
+      color: var(--text);
+    }
+
+    .hc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .hc-price {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .hc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10px;
+    }
+
+    .hc-small {
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: #e5e7eb; /* brighter */
+      max-width: 640px;
+    }
+
+    /* Cards / lists */
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      color: #f9fafb;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #e5e7eb; /* brighter */
+    }
+
+    /* Pricing */
+    .price-box {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius);
+      border: 1px solid rgba(59, 130, 246, 0.8);
+      padding: 18px;
+      margin-top: 16px;
+      max-width: 480px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 1);
+      color: #f9fafb;
+    }
+
+    .price-amount {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-list {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #e5e7eb;
+      padding-left: 18px;
+    }
+
+    .price-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Contact buttons */
+    .contact-buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .btn-whatsapp {
+      background: #22c55e;
+      color: white;
+    }
+
+    .btn-contact {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 10px 0 16px;
+      font-size: 12px;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Alternating orientation for sections (services / how-it-works) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .split-right-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      padding: 14px;
+      font-size: 13px;
+      color: #e5e7eb; /* brighter */
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .split-right-card strong {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 6px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .section-block {
+        padding: 20px 0;
+      }
+
+      .hero-card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="logo-badge">
+          <!-- BR -> PC -->
+          <div class="logo-inner">PC</div>
+        </div>
+        <div>
+          <div class="logo-text-main">BuildRight</div>
+          <div class="logo-text-sub">Custom PC Consulting · India</div>
+          <div class="logo-quote">"You don't deserve better, you deserve best..."</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a data-target="home" class="active">Home</a>
+        <a data-target="services">Services</a>
+        <a data-target="howitworks">How it works</a>
+        <a data-target="pricing">Pricing</a>
+        <a data-target="contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- HOME -->
+    <section id="home" class="section-block">
+      <div class="hero-grid">
+        <!-- LEFT COLUMN WAS EXAMPLE CARD – REMOVED AS REQUESTED -->
+
+        <!-- Right: text -->
+        <div>
+          <h1 class="hero-title">
+            Design your perfect <span>RGB PC</span> in India with 1:1 guidance.
+          </h1>
+          <p class="hero-sub">
+            BuildRight helps you plan and build a PC that looks amazing and performs even better.
+            Instead of guessing parts from random videos, you get a custom plan made only for you –
+            your games, your software, your rupee budget and your city.
+          </p>
+
+          <p class="hero-sub">
+            We don’t just send a list. We explain why each part is chosen, how it fits in the build
+            and how you can upgrade in the future. You deserve more than “okay”. 
+            <strong>You don't deserve better, you deserve best...</strong>
+          </p>
+
+          <div class="badge-row">
+            <div class="badge badge-1to1">1:1 personal guidance</div>
+            <div class="badge">India-only consulting</div>
+            <div class="badge">Gaming · Editing · Study · Work</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="showSection('pricing')">
+              <span class="icon">₹</span>
+              Start for just ₹9
+            </button>
+            <button class="btn btn-outline" onclick="showSection('contact')">
+              <span class="icon">💬</span>
+              Talk to BuildRight
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>Made for India</strong>
+              We only recommend Indian-available parts from local stores and trusted sites.
+            </div>
+            <div>
+              <strong>Beginner-friendly</strong>
+              No heavy jargon – we keep it visually clear and step-by-step.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section-block" style="display:none;">
+      <div class="split-layout">
+        <div>
+          <div class="section-title">What BuildRight helps you with</div>
+          <div class="section-sub">
+            Think of us as your PC friend who has already built many systems in India.
+            We sit with you (online), understand what you really need and design a build that balances
+            performance, RGB style and long-term value.
+          </div>
+
+          <div class="card-list">
+            <div class="card">
+              <h3>1:1 Requirement Session</h3>
+              <p>
+                We talk about your budget in ₹, games or software, monitor resolution, and how important
+                RGB and aesthetics are for you. This is where we define what “best” means for you.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Custom Part List for India</h3>
+              <p>
+                You receive a full part list: CPU, GPU, motherboard, RAM, SSD, PSU, case, cooler and extras.
+                Every part is selected based on Indian pricing, local stock and future upgrade options.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Explained in Simple Language</h3>
+              <p>
+                For each part we add short notes: why we chose it, what you gain from it and where you should not
+                waste money. Even if it’s your first build, you will understand the choices.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Basic Build & Purchase Guidance</h3>
+              <p>
+                We guide you on where to buy, what to check before paying and in which order to assemble the PC.
+                If you are stuck, you can send us a message and we help you move ahead.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="split-right-card">
+          <strong>Short version:</strong><br />
+          BuildRight gives you:
+          <ul style="margin-top:6px; padding-left:18px;">
+            <li>A build that looks RGB and clean, not messy.</li>
+            <li>Performance tuned for your games or work, not random benchmarks.</li>
+            <li>Suggestions that fit real Indian budgets and availability.</li>
+            <li>1:1 support so you never feel lost in the process.</li>
+          </ul>
+          <p style="margin-top:8px;">
+            If you ever thought “I wish someone would just tell me exactly what to buy and why” –
+            that is exactly what BuildRight does.
+          </p>
+        </aside>
+      </div>
+
+      <div class="btn-row" style="margin-top:18px;">
+        <button class="btn btn-primary" onclick="showSection('pricing')">
+          See ₹9 consulting
+        </button>
+        <button class="btn btn-outline" onclick="showSection('howitworks')">
+          See step-by-step process
+        </button>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="howitworks" class="section-block" style="display:none;">
+      <div class="split-layout">
+        <div>
+          <div class="section-title">How our 1:1 process works</div>
+          <div class="section-sub">
+            A simple flow where you always know what is happening next. You don’t need
+            any PC knowledge – you just need your budget and your goals.
+          </div>
+
+          <div class="card-list">
+            <div class="card">
+              <h3>Step 1 – Reach out</h3>
+              <p>
+                You send us a WhatsApp message or Email from the Contact section.
+                Share your budget in ₹, city, and what the PC is mainly for:
+                gaming, editing, study, work-from-home, or a mix.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Step 2 – 1:1 discussion</h3>
+              <p>
+                We ask a few focused questions: resolution, style (minimal / RGB),
+                preferred brands, noise level and future upgrades. This usually takes
+                a short chat – we keep it easy.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Step 3 – Pay ₹9</h3>
+              <p>
+                For just ₹9, we confirm your slot and start working on your BuildRight plan.
+                Payment options like UPI are shared directly in chat or email.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Step 4 – Get your BuildRight plan</h3>
+              <p>
+                You receive your part list with notes, recommended stores, and a basic
+                build checklist. As you buy and assemble, you can ping us when you have
+                doubts – we want you to feel confident at every step.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="split-right-card">
+          <strong>What you end up with:</strong>
+          <ul style="margin-top:6px; padding-left:18px;">
+            <li>A clear shopping list that fits your rupee budget.</li>
+            <li>A feel-good RGB or clean build that matches your taste.</li>
+            <li>A path for future upgrades (GPU, RAM, storage, etc.).</li>
+            <li>The peace of mind that a builder friend is guiding you.</li>
+          </ul>
+          <p style="margin-top:8px;">
+            BuildRight’s goal is simple: your next PC should feel like it was made just for you,
+            not copied from a random template.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Example plan moved here -->
+      <div class="hero-card-wrap" style="margin-top:18px;">
+        <div class="hero-card">
+          <div class="hc-header">
+            <div>
+              <div class="hc-title">RGB 1080p Gaming Build</div>
+              <div class="hc-small">Clean, colourful and practical for India.</div>
+            </div>
+            <div class="hc-pill">Example plan</div>
+          </div>
+
+          <div class="hc-list">
+            <div><span>CPU:</span> 6-core gaming processor for smooth FPS.</div>
+            <div><span>GPU:</span> 8GB card tuned for 1080p high settings.</div>
+            <div><span>RAM:</span> 16GB fast DDR4/DDR5 for gaming + multitasking.</div>
+            <div><span>Storage:</span> 1TB NVMe SSD for fast Windows & games.</div>
+            <div><span>Look:</span> RGB fans, glass side panel, neat cable routing.</div>
+          </div>
+
+          <div class="hc-footer">
+            <div>
+              <div class="hc-price">₹70k – ₹85k (parts)</div>
+              <div class="hc-small">Final range depends on your city & offers.</div>
+            </div>
+            <div class="hc-badges">
+              <div class="hc-pill" style="border-color:rgba(34,197,94,0.8);">
+                1:1 guidance
+              </div>
+            </div>
+          </div>
+
+          <div class="hc-small" style="margin-top:6px; color:var(--muted);">
+            This is just an example. Your build will be designed only for
+            <strong>your budget, your usage and Indian prices</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:18px;">
+        <button class="btn btn-primary" onclick="showSection('pricing')">
+          Start with ₹9
+        </button>
+        <button class="btn btn-outline" onclick="showSection('contact')">
+          Contact BuildRight
+        </button>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section-block" style="display:none;">
+      <div class="section-title">Simple ₹9 pricing for Indian users</div>
+      <div class="section-sub">
+        One small fee to unlock a full BuildRight plan – with 1:1 support and
+        a PC designed around your real life, not just specs on paper.
+      </div>
+
+      <div class="price-box">
+        <div class="price-amount">₹9</div>
+        <p style="font-size:13px; color:#e5e7eb;">
+          One-time introductory consulting fee · Only for Indian users
+        </p>
+
+        <ul class="price-list">
+          <li>1:1 chat or short call to understand your needs.</li>
+          <li>Custom PC part list tuned for Indian prices and stock.</li>
+          <li>Short explanations in friendly, easy language.</li>
+          <li>Basic hand-holding while you buy and build.</li>
+        </ul>
+
+        <p style="margin-top: 10px; font-size: 12px; color:#e5e7eb;">
+          Payment method (for example UPI) and exact steps are shared with you directly on
+          WhatsApp or Email after you contact us. There are no hidden charges.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="showSection('contact')">
+          Contact & pay ₹9
+        </button>
+        <button class="btn btn-outline" onclick="showSection('howitworks')">
+          See how it works
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-block" style="display:none;">
+      <div class="section-title">Contact BuildRight (India only)</div>
+      <div class="section-sub">
+        Use WhatsApp or Email to start your 1:1 custom PC consulting.
+        The more details you share, the better we can design the “best” build for you.
+      </div>
+
+      <div class="contact-buttons">
+        <!-- WhatsApp updated to 9422596399 -->
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/919422596399"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp BuildRight
+        </a>
+
+        <!-- Email now shows "Coming Soon" popup -->
+        <button
+          type="button"
+          class="btn btn-contact"
+          onclick="alert('Coming Soon!')"
+        >
+          ✉ Email BuildRight
+        </button>
+      </div>
+
+      <p style="margin-top: 18px; font-size:13px; color:#e5e7eb;">
+        <strong>Suggested message format:</strong><br />
+        Name: (Your name) <br />
+        City: (Your city in India) <br />
+        Budget: (For example ₹60,000) <br />
+        Main use: (Gaming / Editing / Study / Work / Mixed) <br />
+        Style: (RGB show / clean & minimal / don’t know) <br />
+        Extra: (Anything special you want – silence, small case, streaming, etc.)
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> BuildRight – Custom PC Consulting for Indian users.
+  </div>
+</footer>
+
+<script>
+  // Show only one section at a time
+  function showSection(id) {
+    const sections = document.querySelectorAll(".section-block");
+    sections.forEach(sec => {
+      sec.style.display = sec.id === id ? "block" : "none";
+    });
+
+    const links = document.querySelectorAll("#navLinks a");
+    links.forEach(link => {
+      if (link.dataset.target === id) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Handle nav clicks
+  document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+      const target = link.dataset.target;
+      if (target) {
+        showSection(target);
+        if (window.innerWidth <= 640) {
+          document.getElementById("navLinks").classList.remove("open");
+        }
+      }
+    });
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  navToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
